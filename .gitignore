@@ -1,0 +1,6 @@
+crate/target/
+astro-mounts/astro-mounts.wasm
+astro-mounts.zip
+astro-mounts-*.zip
+SHA256SUMS.txt
+out/

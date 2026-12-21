@@ -1,0 +1,13 @@
+{
+  "entry": "finder-shoe-cradle",
+  "params": {
+    "device": "controller-mini",
+    "mount_base": "finder-foot",
+    "cable_cutout": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

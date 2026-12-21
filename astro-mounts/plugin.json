@@ -1,0 +1,456 @@
+{
+  "id": "astro-mounts",
+  "name": "Astro Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric astrophotography & telescope hardware: Bahtinov focus masks, Vixen/Losmandy dovetail bars, tube ring clamps, finder-shoe cradles, and auto-focuser brackets.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-astro-mounts"
+  },
+  "runtime": {
+    "module": "astro-mounts.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Astro Mounts",
+        "entries": [
+          "bahtinov-mask",
+          "dovetail-bar",
+          "tube-ring-clamp",
+          "finder-shoe-cradle",
+          "focuser-bracket"
+        ],
+        "icon": "icons/astro-mounts.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "bahtinov-mask",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Bahtinov Focus Mask",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create mask",
+          "x-solidcraft-icon": "icons/bahtinov-mask.svg",
+          "properties": {
+            "outer_diameter": {
+              "type": "number",
+              "title": "Dew shield OD",
+              "default": 96.0,
+              "minimum": 45.0,
+              "maximum": 260.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Optics"
+            },
+            "aperture_diameter": {
+              "type": "number",
+              "title": "Clear aperture",
+              "default": 80.0,
+              "minimum": 35.0,
+              "maximum": 240.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Optics"
+            },
+            "focal_length": {
+              "type": "number",
+              "title": "Focal length",
+              "default": 480.0,
+              "minimum": 100.0,
+              "maximum": 3000.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Optics"
+            },
+            "bahtinov_factor": {
+              "type": "number",
+              "title": "Bahtinov factor",
+              "default": 160.0,
+              "minimum": 120.0,
+              "maximum": 220.0,
+              "x-solidcraft-section": "Pattern"
+            },
+            "slit_angle": {
+              "type": "number",
+              "title": "Slit angle",
+              "default": 20.0,
+              "minimum": 15.0,
+              "maximum": 30.0,
+              "unit": "deg",
+              "x-solidcraft-section": "Pattern"
+            },
+            "mask_thickness": {
+              "type": "number",
+              "title": "Mask thickness",
+              "default": 2.8,
+              "minimum": 1.6,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Rim & grip"
+            },
+            "rim_height": {
+              "type": "number",
+              "title": "Slip-over rim height",
+              "default": 10.0,
+              "minimum": 0.0,
+              "maximum": 25.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Rim & grip"
+            },
+            "grip_tabs": {
+              "type": "boolean",
+              "title": "Add top grip tab",
+              "default": true,
+              "x-solidcraft-section": "Rim & grip"
+            }
+          }
+        }
+      },
+      {
+        "name": "dovetail-bar",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Vixen / Losmandy Dovetail Bar",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create bar",
+          "x-solidcraft-icon": "icons/dovetail-bar.svg",
+          "properties": {
+            "standard": {
+              "type": "string",
+              "title": "Dovetail profile",
+              "enum": [
+                "vixen",
+                "losmandy",
+                "finder-shoe",
+                "custom"
+              ],
+              "default": "vixen",
+              "x-solidcraft-section": "Profile"
+            },
+            "top_width": {
+              "type": "number",
+              "title": "Top width",
+              "default": 44.0,
+              "minimum": 20.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Profile",
+              "x-solidcraft-visible-when": {
+                "field": "standard",
+                "eq": "custom"
+              }
+            },
+            "bottom_width": {
+              "type": "number",
+              "title": "Bottom width",
+              "default": 36.0,
+              "minimum": 16.0,
+              "maximum": 92.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Profile",
+              "x-solidcraft-visible-when": {
+                "field": "standard",
+                "eq": "custom"
+              }
+            },
+            "height": {
+              "type": "number",
+              "title": "Bar height",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 30.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Profile",
+              "x-solidcraft-visible-when": {
+                "field": "standard",
+                "eq": "custom"
+              }
+            },
+            "length": {
+              "type": "number",
+              "title": "Bar length",
+              "default": 180.0,
+              "minimum": 50.0,
+              "maximum": 350.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            },
+            "slot_count": {
+              "type": "integer",
+              "title": "M6 mounting slots",
+              "default": 2,
+              "minimum": 0,
+              "maximum": 4,
+              "x-solidcraft-section": "Hardware"
+            },
+            "safety_stop": {
+              "type": "boolean",
+              "title": "M4 end safety-stop bores",
+              "default": true,
+              "x-solidcraft-section": "Hardware"
+            }
+          }
+        }
+      },
+      {
+        "name": "tube-ring-clamp",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Telescope Tube Ring Clamp",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create ring",
+          "x-solidcraft-icon": "icons/tube-ring-clamp.svg",
+          "properties": {
+            "tube_diameter": {
+              "type": "number",
+              "title": "OTA tube diameter",
+              "default": 90.0,
+              "minimum": 40.0,
+              "maximum": 180.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube fit"
+            },
+            "ring_width": {
+              "type": "number",
+              "title": "Ring width",
+              "default": 20.0,
+              "minimum": 10.0,
+              "maximum": 45.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube fit"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 6.0,
+              "minimum": 3.0,
+              "maximum": 14.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Tube fit"
+            },
+            "foot_style": {
+              "type": "string",
+              "title": "Mounting foot",
+              "enum": [
+                "flat-boss",
+                "dual-top-bottom",
+                "vixen-foot"
+              ],
+              "default": "dual-top-bottom",
+              "x-solidcraft-section": "Mounting"
+            },
+            "bolt_size": {
+              "type": "string",
+              "title": "Clamp bolt",
+              "enum": [
+                "m4",
+                "m5",
+                "m6"
+              ],
+              "default": "m5",
+              "x-solidcraft-section": "Mounting"
+            },
+            "split_gap": {
+              "type": "number",
+              "title": "Split gap",
+              "default": 3.0,
+              "minimum": 1.5,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Mounting"
+            }
+          }
+        }
+      },
+      {
+        "name": "finder-shoe-cradle",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Finder Shoe & Controller Cradle",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create cradle",
+          "x-solidcraft-icon": "icons/finder-shoe-cradle.svg",
+          "properties": {
+            "device": {
+              "type": "string",
+              "title": "Device footprint",
+              "enum": [
+                "controller-plus",
+                "controller-mini",
+                "guide-saddle",
+                "custom"
+              ],
+              "default": "controller-mini",
+              "x-solidcraft-section": "Device"
+            },
+            "inner_length": {
+              "type": "number",
+              "title": "Inner length",
+              "default": 82.5,
+              "minimum": 35.0,
+              "maximum": 140.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Device",
+              "x-solidcraft-visible-when": {
+                "field": "device",
+                "eq": "custom"
+              }
+            },
+            "inner_width": {
+              "type": "number",
+              "title": "Inner width",
+              "default": 54.5,
+              "minimum": 24.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Device",
+              "x-solidcraft-visible-when": {
+                "field": "device",
+                "eq": "custom"
+              }
+            },
+            "mount_base": {
+              "type": "string",
+              "title": "Base mount",
+              "enum": [
+                "finder-foot",
+                "flat-m6"
+              ],
+              "default": "finder-foot",
+              "x-solidcraft-section": "Base"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 3.5,
+              "minimum": 2.0,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Cradle"
+            },
+            "cradle_height": {
+              "type": "number",
+              "title": "Cradle height",
+              "default": 24.0,
+              "minimum": 12.0,
+              "maximum": 50.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Cradle"
+            },
+            "cable_cutout": {
+              "type": "boolean",
+              "title": "Side cable & vent cutouts",
+              "default": true,
+              "x-solidcraft-section": "Cradle"
+            }
+          }
+        }
+      },
+      {
+        "name": "focuser-bracket",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Auto-Focuser & Lens Bracket",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create bracket",
+          "x-solidcraft-icon": "icons/focuser-bracket.svg",
+          "properties": {
+            "motor_preset": {
+              "type": "string",
+              "title": "Motor pattern",
+              "enum": [
+                "eaf-standard",
+                "nema17",
+                "custom"
+              ],
+              "default": "eaf-standard",
+              "x-solidcraft-section": "Motor"
+            },
+            "bolt_pitch": {
+              "type": "number",
+              "title": "Bolt pitch",
+              "default": 34.0,
+              "minimum": 18.0,
+              "maximum": 55.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Motor",
+              "x-solidcraft-visible-when": {
+                "field": "motor_preset",
+                "eq": "custom"
+              }
+            },
+            "pilot_diameter": {
+              "type": "number",
+              "title": "Shaft / pilot bore",
+              "default": 16.0,
+              "minimum": 8.0,
+              "maximum": 32.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Motor",
+              "x-solidcraft-visible-when": {
+                "field": "motor_preset",
+                "eq": "custom"
+              }
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Base arm length",
+              "default": 58.0,
+              "minimum": 35.0,
+              "maximum": 120.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            },
+            "bracket_width": {
+              "type": "number",
+              "title": "Bracket width",
+              "default": 48.0,
+              "minimum": 34.0,
+              "maximum": 80.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 4.5,
+              "minimum": 2.5,
+              "maximum": 10.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions"
+            },
+            "gussets": {
+              "type": "boolean",
+              "title": "Reinforcing side gussets",
+              "default": true,
+              "x-solidcraft-section": "Dimensions"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

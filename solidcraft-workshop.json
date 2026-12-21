@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "astro-mounts",
+  "name": "Astro Mounts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Parametric astrophotography & telescope parts: Bahtinov focus masks, Vixen/Losmandy dovetail bars, OTA tube ring clamps, finder-shoe cradles & focuser brackets.",
+  "description": "README.md",
+  "category": "hobby",
+  "tags": [
+    "astrophotography",
+    "telescope",
+    "bahtinov",
+    "vixen",
+    "losmandy",
+    "dovetail",
+    "finder-shoe",
+    "focuser",
+    "astronomy",
+    "hobby"
+  ],
+  "permissions": [],
+  "files": [
+    { "asset": "astro-mounts-0.1.0.zip", "role": "package" },
+    { "path": "images/workshop-card.png", "role": "image" },
+    { "path": "images/bahtinov-mask.png", "role": "image" },
+    { "path": "images/dovetail-vixen.png", "role": "image" },
+    { "path": "images/dovetail-losmandy.png", "role": "image" },
+    { "path": "images/tube-ring-clamp.png", "role": "image" },
+    { "path": "images/finder-shoe-cradle.png", "role": "image" },
+    { "path": "images/focuser-bracket.png", "role": "image" }
+  ]
+}

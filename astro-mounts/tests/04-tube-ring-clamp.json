@@ -1,0 +1,14 @@
+{
+  "entry": "tube-ring-clamp",
+  "params": {
+    "tube_diameter": 90.0,
+    "ring_width": 20.0,
+    "foot_style": "dual-top-bottom",
+    "bolt_size": "m5"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

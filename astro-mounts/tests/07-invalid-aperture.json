@@ -1,0 +1,10 @@
+{
+  "entry": "bahtinov-mask",
+  "params": {
+    "outer_diameter": 80.0,
+    "aperture_diameter": 79.0
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

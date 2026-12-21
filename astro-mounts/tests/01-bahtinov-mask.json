@@ -1,0 +1,15 @@
+{
+  "entry": "bahtinov-mask",
+  "params": {
+    "outer_diameter": 96.0,
+    "aperture_diameter": 80.0,
+    "focal_length": 480.0,
+    "rim_height": 10.0,
+    "grip_tabs": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

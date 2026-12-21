@@ -1,0 +1,14 @@
+{
+  "entry": "dovetail-bar",
+  "params": {
+    "standard": "vixen",
+    "length": 180.0,
+    "slot_count": 2,
+    "safety_stop": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "entry": "dovetail-bar",
+  "params": {
+    "standard": "losmandy",
+    "length": 210.0,
+    "slot_count": 3,
+    "safety_stop": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

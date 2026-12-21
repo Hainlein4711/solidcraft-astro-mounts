@@ -1,0 +1,13 @@
+{
+  "entry": "focuser-bracket",
+  "params": {
+    "motor_preset": "eaf-standard",
+    "arm_length": 58.0,
+    "gussets": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}
