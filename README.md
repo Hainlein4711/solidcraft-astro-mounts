@@ -16,6 +16,10 @@ Requires SolidCraft 0.68.0 or newer.
 | Finder cradle | **Finder Shoe & Controller Cradle** | Open U-cradle for compact astro controllers or guide saddles on a beveled 33.5 mm finder-shoe foot or M6 base |
 | Focuser bracket | **Auto-Focuser & Lens Bracket** | Reinforced L-bracket with EAF-compatible or NEMA-17 motor pattern, slotted OTA base, and twin side gussets |
 
+## In SolidCraft
+
+![Astro Mounts in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | | |
