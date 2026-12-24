@@ -1,0 +1,16 @@
+{
+  "entry": "bahtinov-mask",
+  "params": {
+    "outer_diameter": 260,
+    "aperture_diameter": 240,
+    "focal_length": 384
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 102343.423
+      }
+    }
+  }
+}

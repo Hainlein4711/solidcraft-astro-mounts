@@ -1,0 +1,12 @@
+{
+  "entry": "focuser-bracket",
+  "params": {
+    "motor_preset": "custom",
+    "bolt_pitch": 55.0,
+    "bracket_width": 48.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "for this bolt pitch"
+  }
+}
