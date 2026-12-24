@@ -3,7 +3,7 @@
   "id": "astro-mounts",
   "name": "Astro Mounts",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Parametric astrophotography & telescope parts: Bahtinov focus masks, Vixen/Losmandy dovetail bars, OTA tube ring clamps, finder-shoe cradles & focuser brackets.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "astro-mounts-0.1.0.zip", "role": "package" },
+    { "asset": "astro-mounts-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/bahtinov-mask.png", "role": "image" },
     { "path": "images/dovetail-vixen.png", "role": "image" },

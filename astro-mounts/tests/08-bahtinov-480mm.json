@@ -1,0 +1,12 @@
+{
+  "entry": "bahtinov-mask",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 20341.642
+      }
+    }
+  }
+}

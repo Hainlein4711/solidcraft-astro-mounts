@@ -3,6 +3,8 @@
 mod bahtinov_mask;
 #[allow(dead_code)]
 mod common;
+#[cfg(test)]
+mod probe;
 mod dovetail_bar;
 mod finder_shoe_cradle;
 mod focuser_bracket;

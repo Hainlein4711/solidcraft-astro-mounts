@@ -1,0 +1,12 @@
+{
+  "entry": "focuser-bracket",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 23795.765
+      }
+    }
+  }
+}
