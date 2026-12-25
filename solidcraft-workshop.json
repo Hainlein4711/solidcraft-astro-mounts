@@ -3,33 +3,34 @@
   "id": "astro-mounts",
   "name": "Astro Mounts",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Parametric astrophotography & telescope parts: Bahtinov focus masks, Vixen/Losmandy dovetail bars, OTA tube ring clamps, finder-shoe cradles & focuser brackets.",
+  "summary": "Telescope parts to print in your size: Bahtinov focus masks, Vixen and Losmandy dovetail bars, tube rings, finder-shoe cradles and focuser brackets.",
   "description": "README.md",
   "category": "hobby",
   "tags": [
     "astrophotography",
     "telescope",
-    "bahtinov",
+    "astronomy",
+    "bahtinov-mask",
     "vixen",
     "losmandy",
     "dovetail",
-    "finder-shoe",
+    "tube-ring",
     "focuser",
-    "astronomy",
-    "hobby"
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
-    { "asset": "astro-mounts-0.1.1.zip", "role": "package" },
+    { "asset": "astro-mounts-0.1.2.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/bahtinov-mask.png", "role": "image" },
     { "path": "images/dovetail-vixen.png", "role": "image" },
     { "path": "images/dovetail-losmandy.png", "role": "image" },
     { "path": "images/tube-ring-clamp.png", "role": "image" },
     { "path": "images/finder-shoe-cradle.png", "role": "image" },
-    { "path": "images/focuser-bracket.png", "role": "image" }
+    { "path": "images/focuser-bracket.png", "role": "image" },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
