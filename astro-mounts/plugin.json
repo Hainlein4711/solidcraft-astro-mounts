@@ -1,7 +1,7 @@
 {
   "id": "astro-mounts",
   "name": "Astro Mounts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Parametric astrophotography & telescope hardware: Bahtinov focus masks, Vixen/Losmandy dovetail bars, tube ring clamps, finder-shoe cradles, and auto-focuser brackets.",
   "capabilities": [
@@ -58,6 +58,7 @@
             "outer_diameter": {
               "type": "number",
               "title": "Dew shield OD",
+              "description": "Outside diameter of the mask. Measure the dew shield or tube it goes on and leave room for the rim.",
               "default": 96.0,
               "minimum": 45.0,
               "maximum": 260.0,
@@ -67,6 +68,7 @@
             "aperture_diameter": {
               "type": "number",
               "title": "Clear aperture",
+              "description": "Diameter of the telescope opening. The slits fill this area. At least 4 mm less than the outside diameter.",
               "default": 80.0,
               "minimum": 35.0,
               "maximum": 240.0,
@@ -76,6 +78,7 @@
             "focal_length": {
               "type": "number",
               "title": "Focal length",
+              "description": "Focal length of your telescope. It sets how wide the slits are.",
               "default": 480.0,
               "minimum": 100.0,
               "maximum": 3000.0,
@@ -85,6 +88,7 @@
             "bahtinov_factor": {
               "type": "number",
               "title": "Bahtinov factor",
+              "description": "The focal length is divided by this value to get the distance from slit to slit. Higher values give finer slits.",
               "default": 160.0,
               "minimum": 120.0,
               "maximum": 220.0,
@@ -93,6 +97,7 @@
             "slit_angle": {
               "type": "number",
               "title": "Slit angle",
+              "description": "How far the slits in the two angled areas are turned. 20\u00b0 is a common value.",
               "default": 20.0,
               "minimum": 15.0,
               "maximum": 30.0,
@@ -102,6 +107,7 @@
             "mask_thickness": {
               "type": "number",
               "title": "Mask thickness",
+              "description": "Thickness of the flat mask.",
               "default": 2.8,
               "minimum": 1.6,
               "maximum": 6.0,
@@ -111,6 +117,7 @@
             "rim_height": {
               "type": "number",
               "title": "Slip-over rim height",
+              "description": "Height of the edge that holds the mask on the tube. 0 makes a flat mask.",
               "default": 10.0,
               "minimum": 0.0,
               "maximum": 25.0,
@@ -120,6 +127,7 @@
             "grip_tabs": {
               "type": "boolean",
               "title": "Add top grip tab",
+              "description": "Adds a small tab for taking the mask off.",
               "default": true,
               "x-solidcraft-section": "Rim & grip"
             }
@@ -140,6 +148,7 @@
             "standard": {
               "type": "string",
               "title": "Dovetail profile",
+              "description": "Shape of the bar. Choose Custom to enter your own widths and height.",
               "enum": [
                 "vixen",
                 "losmandy",
@@ -152,6 +161,7 @@
             "top_width": {
               "type": "number",
               "title": "Top width",
+              "description": "Width of the bar at its wide side.",
               "default": 44.0,
               "minimum": 20.0,
               "maximum": 100.0,
@@ -165,6 +175,7 @@
             "bottom_width": {
               "type": "number",
               "title": "Bottom width",
+              "description": "Width of the bar at its narrow side. It must be less than the top width.",
               "default": 36.0,
               "minimum": 16.0,
               "maximum": 92.0,
@@ -178,6 +189,7 @@
             "height": {
               "type": "number",
               "title": "Bar height",
+              "description": "Thickness of the bar from its narrow to its wide side.",
               "default": 15.0,
               "minimum": 8.0,
               "maximum": 30.0,
@@ -191,6 +203,7 @@
             "length": {
               "type": "number",
               "title": "Bar length",
+              "description": "Length of the bar.",
               "default": 180.0,
               "minimum": 50.0,
               "maximum": 350.0,
@@ -200,6 +213,7 @@
             "slot_count": {
               "type": "integer",
               "title": "M6 mounting slots",
+              "description": "Number of slots for M6 screws, spread along the bar. 0 leaves them out.",
               "default": 2,
               "minimum": 0,
               "maximum": 4,
@@ -208,6 +222,7 @@
             "safety_stop": {
               "type": "boolean",
               "title": "M4 end safety-stop bores",
+              "description": "Adds a hole for an M4 screw near each end. The screws keep the bar from sliding out of its clamp.",
               "default": true,
               "x-solidcraft-section": "Hardware"
             }
@@ -228,6 +243,7 @@
             "tube_diameter": {
               "type": "number",
               "title": "OTA tube diameter",
+              "description": "Measured outside diameter of the telescope tube, including any felt you put in the ring.",
               "default": 90.0,
               "minimum": 40.0,
               "maximum": 180.0,
@@ -237,6 +253,7 @@
             "ring_width": {
               "type": "number",
               "title": "Ring width",
+              "description": "Width of the ring along the tube. A wider ring holds more firmly.",
               "default": 20.0,
               "minimum": 10.0,
               "maximum": 45.0,
@@ -246,6 +263,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the ring around the tube.",
               "default": 6.0,
               "minimum": 3.0,
               "maximum": 14.0,
@@ -255,6 +273,7 @@
             "foot_style": {
               "type": "string",
               "title": "Mounting foot",
+              "description": "Flat foot below, flat feet above and below, or a Vixen-style dovetail below.",
               "enum": [
                 "flat-boss",
                 "dual-top-bottom",
@@ -266,6 +285,7 @@
             "bolt_size": {
               "type": "string",
               "title": "Clamp bolt",
+              "description": "Size of the screw that closes the ring.",
               "enum": [
                 "m4",
                 "m5",
@@ -277,6 +297,7 @@
             "split_gap": {
               "type": "number",
               "title": "Split gap",
+              "description": "Gap at the clamping ears while the ring is open. The screw pulls it closed.",
               "default": 3.0,
               "minimum": 1.5,
               "maximum": 8.0,
@@ -300,6 +321,7 @@
             "device": {
               "type": "string",
               "title": "Device footprint",
+              "description": "Size of the device. Choose Custom to enter your own length and width.",
               "enum": [
                 "controller-plus",
                 "controller-mini",
@@ -312,6 +334,7 @@
             "inner_length": {
               "type": "number",
               "title": "Inner length",
+              "description": "Free length inside the cradle. Measure the device and add a little play.",
               "default": 82.5,
               "minimum": 35.0,
               "maximum": 140.0,
@@ -325,6 +348,7 @@
             "inner_width": {
               "type": "number",
               "title": "Inner width",
+              "description": "Free width inside the cradle. Measure the device and add a little play.",
               "default": 54.5,
               "minimum": 24.0,
               "maximum": 100.0,
@@ -338,6 +362,7 @@
             "mount_base": {
               "type": "string",
               "title": "Base mount",
+              "description": "A foot for the finder shoe of the telescope, or a flat base for M6 screws.",
               "enum": [
                 "finder-foot",
                 "flat-m6"
@@ -348,6 +373,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the cradle walls.",
               "default": 3.5,
               "minimum": 2.0,
               "maximum": 8.0,
@@ -357,6 +383,7 @@
             "cradle_height": {
               "type": "number",
               "title": "Cradle height",
+              "description": "Height of the walls around the device.",
               "default": 24.0,
               "minimum": 12.0,
               "maximum": 50.0,
@@ -366,6 +393,7 @@
             "cable_cutout": {
               "type": "boolean",
               "title": "Side cable & vent cutouts",
+              "description": "Adds openings in the sides for cables and air.",
               "default": true,
               "x-solidcraft-section": "Cradle"
             }
@@ -386,6 +414,7 @@
             "motor_preset": {
               "type": "string",
               "title": "Motor pattern",
+              "description": "Hole pattern of the motor. Choose Custom to enter your own distances.",
               "enum": [
                 "eaf-standard",
                 "nema17",
@@ -397,6 +426,7 @@
             "bolt_pitch": {
               "type": "number",
               "title": "Bolt pitch",
+              "description": "Distance between neighbouring motor screws, from middle to middle.",
               "default": 34.0,
               "minimum": 18.0,
               "maximum": 55.0,
@@ -410,6 +440,7 @@
             "pilot_diameter": {
               "type": "number",
               "title": "Shaft / pilot bore",
+              "description": "Diameter of the opening for the shaft and the raised ring around it.",
               "default": 16.0,
               "minimum": 8.0,
               "maximum": 32.0,
@@ -423,6 +454,7 @@
             "arm_length": {
               "type": "number",
               "title": "Base arm length",
+              "description": "Length of the base that is screwed to the telescope.",
               "default": 58.0,
               "minimum": 35.0,
               "maximum": 120.0,
@@ -432,6 +464,7 @@
             "bracket_width": {
               "type": "number",
               "title": "Bracket width",
+              "description": "Width of the bracket. It must leave enough room beside the motor screws.",
               "default": 48.0,
               "minimum": 34.0,
               "maximum": 80.0,
@@ -441,6 +474,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the base and the upright plate.",
               "default": 4.5,
               "minimum": 2.5,
               "maximum": 10.0,
@@ -450,6 +484,7 @@
             "gussets": {
               "type": "boolean",
               "title": "Reinforcing side gussets",
+              "description": "Adds triangles at the sides that keep the bracket from bending.",
               "default": true,
               "x-solidcraft-section": "Dimensions"
             }
