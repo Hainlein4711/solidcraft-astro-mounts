@@ -3,7 +3,7 @@
   "id": "astro-mounts",
   "name": "Astro Mounts",
   "kind": "plugin",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Telescope parts to print in your size: Bahtinov focus masks, Vixen and Losmandy dovetail bars, tube rings, finder-shoe cradles and focuser brackets.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "astro-mounts-0.1.3.zip", "role": "package" },
+    { "asset": "astro-mounts-0.1.4.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/bahtinov-mask.png", "role": "image" },
     { "path": "images/dovetail-vixen.png", "role": "image" },
