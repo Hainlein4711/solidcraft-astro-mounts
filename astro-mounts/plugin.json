@@ -1,7 +1,7 @@
 {
   "id": "astro-mounts",
   "name": "Astro Mounts",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "min_host_version": "0.68.0",
   "description": "Parametric astrophotography & telescope hardware: Bahtinov focus masks, Vixen/Losmandy dovetail bars, tube ring clamps, finder-shoe cradles, and auto-focuser brackets.",
   "capabilities": [
@@ -25,6 +25,11 @@
       "view.fit",
       "plugin.preview"
     ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000
+    },
     "ribbon_groups": [
       {
         "label": "Astro Mounts",
